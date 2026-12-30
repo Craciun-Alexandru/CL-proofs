@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.CaseS",
+  "solution_module": "ConservationLaws.Unified.BridgeS",
+  "theorem_names": [
+    "ConservationLaws.layered.exists_le_lieRank_add_of_poly"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

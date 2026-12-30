@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.AppKernel",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Appendix.KernelFC.tangent_kernel",
+    "ConservationLaws.Appendix.KernelLaws.exp_laws",
+    "ConservationLaws.Appendix.KernelLaws.power_laws",
+    "ConservationLaws.Appendix.KernelLaws.rat_laws"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

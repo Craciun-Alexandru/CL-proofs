@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.AppCount",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Appendix.KernelCount.complete_and_count",
+    "ConservationLaws.Appendix.FiniteInputs.finite_inputs",
+    "ConservationLaws.Appendix.SkipGeneric.skip_generic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.KernelPower",
+  "solution_module": "ConservationLaws.Kernel.PowerNull",
+  "theorem_names": [
+    "ConservationLaws.Graph.ae_kernel_eq_span_zeta_power_of_case"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

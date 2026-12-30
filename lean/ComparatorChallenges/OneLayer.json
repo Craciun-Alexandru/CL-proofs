@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.OneLayer",
+  "solution_module": "ConservationLaws.OneLayer.Main",
+  "theorem_names": [
+    "ConservationLaws.OneLayer.onelayer_dm",
+    "ConservationLaws.OneLayer.onelayer_noLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

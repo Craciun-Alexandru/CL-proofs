@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.AppShared",
+  "solution_module": "ConservationLaws.Appendix.SharedUnitLaw",
+  "theorem_names": [
+    "ConservationLaws.Appendix.SharedUnit.UnitNet.inner_zeta_gradient_comp",
+    "ConservationLaws.Appendix.SharedUnit.isLaw_of_propertyH",
+    "ConservationLaws.Appendix.SharedUnit.hasDerivAt_Lambda_flow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

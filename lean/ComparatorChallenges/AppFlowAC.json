@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.AppFlowAC",
+  "solution_module": "ConservationLaws.Appendix.FlowAC",
+  "theorem_names": [
+    "ConservationLaws.Appendix.FlowAC.isLaw_iff_constAlongACFlows",
+    "ConservationLaws.Appendix.FlowAC.isLaw_iff_constAlongACFlows_graph",
+    "ConservationLaws.Appendix.FlowAC.Lambda_const_of_posHomogeneous"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

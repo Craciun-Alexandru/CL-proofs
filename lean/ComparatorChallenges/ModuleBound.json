@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.ModuleBound",
+  "solution_module": "ConservationLaws.DagRank",
+  "theorem_names": [
+    "ConservationLaws.Graph.lieRank_add_card_hidden_add_moduleNumber_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.AppModule",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Appendix.ModBalances.module_laws_with_balances",
+    "ConservationLaws.Appendix.DagGeneric.module_laws_generic",
+    "ConservationLaws.Appendix.DagPath.val_eq_zero_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

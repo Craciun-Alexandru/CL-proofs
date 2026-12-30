@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.AppFlow",
+  "solution_module": "ConservationLaws.Appendix.FlowLaw",
+  "theorem_names": [
+    "ConservationLaws.Appendix.FlowLaw.constAlongFlows_iff",
+    "ConservationLaws.Appendix.FlowLaw.isLaw_iff_constAlongFlows",
+    "ConservationLaws.Appendix.FlowLaw.eventually_eq_of_constAlongFlows",
+    "ConservationLaws.Graph.isLaw_iff_constAlongFlows",
+    "ConservationLaws.Graph.eventually_eq_of_constAlongFlows"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

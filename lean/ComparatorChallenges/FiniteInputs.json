@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.FiniteInputs",
+  "solution_module": "ConservationLaws.Finite.Inputs",
+  "theorem_names": [
+    "ConservationLaws.FiniteInputs.exists_finset_isOpen_dense_ae",
+    "ConservationLaws.Family.exists_finset_isOpen_dense_ae",
+    "ConservationLaws.Graph.exists_finset_isOpen_dense_ae"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

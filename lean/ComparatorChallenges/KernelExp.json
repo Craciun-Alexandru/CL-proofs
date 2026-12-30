@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.KernelExp",
+  "solution_module": "ConservationLaws.Kernel.Exp",
+  "theorem_names": [
+    "ConservationLaws.Graph.kernel_eq_biasedZetaSpan_generic_exp",
+    "ConservationLaws.Graph.IsLaw.exists_eq_comp_Lambda_exp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

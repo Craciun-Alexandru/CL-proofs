@@ -1,0 +1,21 @@
+{
+  "challenge_module": "ComparatorChallenges.AppProse",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Wide.isInput_vIn",
+    "ConservationLaws.Appendix.WideIntro.intro_example",
+    "ConservationLaws.Appendix.SoftplusSharp.IsLaw.eq_softplusβ",
+    "ConservationLaws.Appendix.LinearBalance.isLaw_balLaw",
+    "ConservationLaws.Appendix.CountWide.wide_count",
+    "ConservationLaws.Appendix.MonomialCount.count_one_m_one",
+    "ConservationLaws.Appendix.MonomialCount.count_two_one_m_one",
+    "ConservationLaws.Appendix.MonomialCount.count_two_m_one_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.AppModuleFamily",
+  "solution_module": "ConservationLaws.Appendix.ModFamilyLaws",
+  "theorem_names": [
+    "ConservationLaws.Appendix.ModFamily.module_family_laws"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

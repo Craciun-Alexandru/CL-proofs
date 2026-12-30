@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.AnalyticProved",
+  "solution_module": "ConservationLaws.AnalyticProved",
+  "theorem_names": [
+    "ConservationLaws.AnalyticStatement.fullRank_tanh",
+    "ConservationLaws.AnalyticStatement.fullRank_sigmoid",
+    "ConservationLaws.AnalyticStatement.fullRank_sin",
+    "ConservationLaws.AnalyticStatement.noLaw_tanh",
+    "ConservationLaws.AnalyticStatement.fullRank_rational",
+    "ConservationLaws.AnalyticStatement.fullRank_of_relation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

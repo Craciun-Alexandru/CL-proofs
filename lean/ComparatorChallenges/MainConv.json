@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.MainConv",
+  "solution_module": "ConservationLaws.MainText.Conv",
+  "theorem_names": [
+    "ConservationLaws.Conv.ConvBox.zero_mem'",
+    "ConservationLaws.Conv.ConvBox.finite_P",
+    "ConservationLaws.Conv.ConvBox.zero_mem_P",
+    "ConservationLaws.MainText.Cnn.conv_allPositions",
+    "ConservationLaws.MainText.Cnn.conv_pool",
+    "ConservationLaws.MainText.Cnn.conv_avgPool"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

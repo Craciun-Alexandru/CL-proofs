@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.AppRemAffine",
+  "solution_module": "ConservationLaws.Appendix.RemAffine",
+  "theorem_names": [
+    "ConservationLaws.Appendix.RemAffine.propertyH_aff",
+    "ConservationLaws.Appendix.RemAffine.isLaw_lawPaper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.MonomialPartA",
+  "solution_module": "ConservationLaws.MonomialCount",
+  "theorem_names": [
+    "ConservationLaws.layered.monomial_partA"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

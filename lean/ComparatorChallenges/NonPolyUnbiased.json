@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NonPolyUnbiased",
+  "solution_module": "ConservationLaws.NonPoly.PairsAssembly",
+  "theorem_names": [
+    "ConservationLaws.NonPoly.noLaw_withoutBiases_nonPoly_unified"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

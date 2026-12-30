@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.AppWideOnePower",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Appendix.WideNet.wide_noLaw",
+    "ConservationLaws.Appendix.OnePowerNet.onePower_complete",
+    "ConservationLaws.Appendix.Radical.radical_noLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

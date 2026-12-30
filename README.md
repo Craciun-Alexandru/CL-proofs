@@ -1,1 +1,49 @@
 # CL-proofs
+
+Lean 4 formalization of the results of the paper *Beyond Homogeneity: A Classification of
+Conservation Laws in Neural Networks* (Alexandru Crăciun, Debarghya Ghoshdastidar).
+
+| Lean library | Statements to check |
+|---|---|
+| [`lean/ConservationLaws/`](lean/ConservationLaws/) | [`lean/ComparatorChallenges/`](lean/ComparatorChallenges/README.md) |
+
+## Status
+
+The paper has been checked by me. The Lean formalization was written by an AI agent (Claude,
+run in Claude Code) working from the LaTeX source of the paper. The Lean library builds with
+Lean 4 and Mathlib, without `sorry` and without axioms beyond the three standard ones
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+The Lean code will be checked against the paper by a human. Until that check is recorded here,
+a theorem of the library is a statement about its formal text: Lean guarantees that the formal
+statement is proved, not that it says what the paper says. The statements to compare with the
+paper are collected, with the definitions they use and nothing else, in
+[`lean/ComparatorChallenges/`](lean/ComparatorChallenges/README.md).
+
+For every theorem and proposition of the main text there is one theorem with the paper's
+statement in `lean/ConservationLaws/MainText/`, and for the statements of the appendices in
+`lean/ConservationLaws/Appendix/`. The table from paper labels to Lean declarations is in
+[`lean/README.md`](lean/README.md).
+
+## Layout
+
+- [`lean/`](lean/README.md): the Lake package, with build instructions, the table from paper
+  labels to Lean declarations, and the differences between the formal statements and the
+  wording of the paper.
+- [`lean/ComparatorChallenges/`](lean/ComparatorChallenges/README.md): the main statements in
+  isolation, for an independent check with the Lean comparator.
+- [`lean/formalization.yaml`](lean/formalization.yaml): machine-readable catalogue of the
+  formalized results.
+- [`tools/`](tools/): the scripts that produce the challenge modules.
+
+## Build
+
+```sh
+cd lean
+lake exe cache get
+lake build
+```
+
+## License
+
+Apache License 2.0, see [`LICENSE`](LICENSE).

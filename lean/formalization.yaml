@@ -1,0 +1,945 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Catalogue of manuscripts with formalized results.
+version: "v0.4"
+
+project:
+  name: "Lean formalizations for the manuscript collection"
+  description: >-
+    Lean 4 formalization of results on conservation laws of gradient flow in neural networks:
+    the classification of activations with property (H), one law per hidden neuron on directed
+    acyclic graphs, completeness from the tangent kernel and the counting theorem, the Lie rank
+    K = D - S (and the excess for layers of width one) for powers with and without biases, by
+    the argument of Appendix D of the manuscript (case (M) and case (S) of its main
+    proposition) and by an earlier argument, completeness of the balances for layered networks
+    with arbitrary skip connections, an upper bound with private modules, the tangent kernel on
+    directed acyclic graphs for activations with 1, sigma, sigma' independent over the rational
+    functions, for exponentials and for non-integer powers, two-layer networks with kinks, and
+    results on the dependence of the limit of gradient flow on the initialization given the
+    limit map as a hypothesis. The theorem on real-analytic activations without property (H)
+    is proved in full for layered networks with at least one hidden layer, with and without
+    biases, partly by arguments of an earlier version of the manuscript; for polynomial
+    activations without biases it is also proved by the manuscript's induction on the depth with
+    the splitting at a layer of width one, and for nonpolynomial activations, with and without
+    biases, by the manuscript's argument. Its form about laws and its rank forms are also
+    assembled from the manuscript's arguments. For networks with one hidden layer: the relation
+    R sigma' = sigma - Q allows a nonconstant law only if R is affine and Q = 0 (with biases),
+    full Lie rank for sigma(z) = z^2 + z, and K = D - m for sigma(z) = z^r without biases. One
+    law per hidden channel of convolutional networks with per-channel linear maps between the
+    levels, and for deep convolutional networks without padding the tangent kernel at a generic
+    parameter (zero, or spanned by the vectors of the channel laws for exponentials). One
+    recurrent hidden layer: the laws, no law without (H), and completeness at a generic
+    parameter. The drift of the balances along gradient flow without (H), with the bounds for
+    softplus, GELU and SiLU, and finitely many inputs giving the generic Lie rank. Gluing
+    architectures: the laws of a block, the laws of two consecutive linear layers, and the
+    tangent kernel of a front followed by a network at a generic parameter. For every theorem and proposition of
+    the main text of the manuscript, one theorem whose statement is the manuscript's, with its
+    definitions (MainText/), and for the numbered statements of the appendices and statements
+    made in the prose, theorems in the manuscript's form (Appendix/). The theorem of Frobenius
+    for an involutive frame is proved (ForMathlib/).
+  authors: ["Claude (AI agent, Anthropic), directed by Alexandru Craciun"]
+  responsible_maintainers: ["Alexandru Craciun"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Beyond Homogeneity: A Classification of Conservation Laws in Neural Networks"
+    authors: ["Alexandru Crăciun", "Debarghya Ghoshdastidar"]
+    id: "manuscript:beyond-homogeneity"
+    type: article
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The manuscript is not part of this repository. The Lean docstrings cite the LaTeX labels
+      of the manuscript's source.
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+
+  - id: https://github.com/leanprover/lean4
+    relationship: builds-on
+
+  - id: https://github.com/leanprover-community/batteries
+    relationship: builds-on
+
+status:
+  scope: "Partial progress."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  # Only results that are proved in full as Lean statements and have a comparator challenge.
+  # The selection theorems depend on the limit map, a hypothesis quoted in the paper (listed as
+  # literature dependencies). The labels of the paper for each declaration are in README.md.
+  main_results:
+    - comparator_config: ComparatorChallenges/ClassificationH.json
+      declaration: ConservationLaws.propertyH_iff_powerAbout_or_exp
+      file: ConservationLaws/ClassH.lean
+
+    - comparator_config: ComparatorChallenges/ClassificationH.json
+      declaration: ConservationLaws.analytic_propertyH_iff
+      file: ConservationLaws/ClassH.lean
+
+    - comparator_config: ComparatorChallenges/OneLawPerNeuron.json
+      declaration: ConservationLaws.Graph.isLaw_Lambda
+      file: ConservationLaws/NeuronLawDAG.lean
+
+    - comparator_config: ComparatorChallenges/OneLawPerNeuron.json
+      declaration: ConservationLaws.Graph.linearIndependent_gradient_Lambda
+      file: ConservationLaws/NeuronLawDAG.lean
+
+    - comparator_config: ComparatorChallenges/CompletenessFromKernel.json
+      declaration: ConservationLaws.Family.IsLaw.exists_eq_comp_of_kernel_eq_span
+      file: ConservationLaws/Completeness.lean
+
+    - comparator_config: ComparatorChallenges/MonomialPartA.json
+      declaration: ConservationLaws.layered.monomial_partA
+      file: ConservationLaws/MonomialCount.lean
+
+    - comparator_config: ComparatorChallenges/MonomialSeveralOutputs.json
+      declaration: ConservationLaws.layered.monomial_several_outputs_general
+      file: ConservationLaws/BottleneckCount.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCount.json
+      declaration: ConservationLaws.layered.monomial_count
+      file: ConservationLaws/BottleneckCount.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCount.json
+      declaration: ConservationLaws.layered.monomial_count_of_le
+      file: ConservationLaws/BottleneckCount.lean
+
+    - comparator_config: ComparatorChallenges/MonomialBias.json
+      declaration: ConservationLaws.layered.monomial_bias
+      file: ConservationLaws/BiasCount.lean
+
+    - comparator_config: ComparatorChallenges/ModuleBound.json
+      declaration: ConservationLaws.Graph.lieRank_add_card_hidden_add_moduleNumber_le
+      file: ConservationLaws/DagRank.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticProved.json
+      declaration: ConservationLaws.AnalyticStatement.fullRank_tanh
+      file: ConservationLaws/AnalyticProved.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticProved.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_tanh
+      file: ConservationLaws/AnalyticProved.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticProved.json
+      declaration: ConservationLaws.AnalyticStatement.fullRank_rational
+      file: ConservationLaws/AnalyticProved.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticProved.json
+      declaration: ConservationLaws.AnalyticStatement.fullRank_of_relation
+      file: ConservationLaws/AnalyticProved.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticProved.json
+      declaration: ConservationLaws.AnalyticStatement.fullRank_sigmoid
+      file: ConservationLaws/AnalyticProved.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticProved.json
+      declaration: ConservationLaws.AnalyticStatement.fullRank_sin
+      file: ConservationLaws/AnalyticProved.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticNonPoly.json
+      declaration: ConservationLaws.AnalyticStatement.withBiases_nonPoly
+      file: ConservationLaws/AnalyticNonPoly.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticNonPoly.json
+      declaration: ConservationLaws.AnalyticStatement.withoutBiases_nonPoly
+      file: ConservationLaws/AnalyticNonPoly.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticNonPoly.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withBiases_nonPoly
+      file: ConservationLaws/AnalyticNonPoly.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticNonPoly.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withoutBiases_nonPoly
+      file: ConservationLaws/AnalyticNonPoly.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticDepthTwo.json
+      declaration: ConservationLaws.AnalyticStatement.withBiases_two
+      file: ConservationLaws/AnalyticDepthTwo.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticDepthTwo.json
+      declaration: ConservationLaws.AnalyticStatement.withoutBiases_two
+      file: ConservationLaws/AnalyticDepthTwo.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticDepthTwo.json
+      declaration: ConservationLaws.AnalyticStatement.generic_withBiases_two
+      file: ConservationLaws/AnalyticDepthTwo.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticDepthTwo.json
+      declaration: ConservationLaws.AnalyticStatement.generic_withoutBiases_two
+      file: ConservationLaws/AnalyticDepthTwo.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticDepthTwo.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withBiases_two
+      file: ConservationLaws/AnalyticDepthTwo.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticDepthTwo.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withoutBiases_two
+      file: ConservationLaws/AnalyticDepthTwo.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticMain.json
+      declaration: ConservationLaws.AnalyticStatement.withBiases_main
+      file: ConservationLaws/AnalyticMain.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticMain.json
+      declaration: ConservationLaws.AnalyticStatement.withoutBiases_main
+      file: ConservationLaws/AnalyticMain.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticMain.json
+      declaration: ConservationLaws.AnalyticStatement.generic_withBiases_main
+      file: ConservationLaws/AnalyticMain.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticMain.json
+      declaration: ConservationLaws.AnalyticStatement.generic_withoutBiases_main
+      file: ConservationLaws/AnalyticMain.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticMain.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withBiases_main
+      file: ConservationLaws/AnalyticMain.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticMain.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withoutBiases_main
+      file: ConservationLaws/AnalyticMain.lean
+
+    - comparator_config: ComparatorChallenges/Complete.json
+      declaration: ConservationLaws.complete_main
+      file: ConservationLaws/CompleteMain.lean
+
+    - comparator_config: ComparatorChallenges/Complete.json
+      declaration: ConservationLaws.complete_laws_main
+      file: ConservationLaws/CompleteMain.lean
+
+    - comparator_config: ComparatorChallenges/Complete.json
+      declaration: ConservationLaws.expThm_b_noLaw
+      file: ConservationLaws/CompleteMain.lean
+
+    - comparator_config: ComparatorChallenges/KnownTwo.json
+      declaration: ConservationLaws.DeepKernel.known_two_softplus
+      file: ConservationLaws/DeepKernel/Known.lean
+
+    - comparator_config: ComparatorChallenges/KnownTwo.json
+      declaration: ConservationLaws.DeepKernel.known_two_swish
+      file: ConservationLaws/DeepKernel/Known.lean
+
+    - comparator_config: ComparatorChallenges/KnownTwo.json
+      declaration: ConservationLaws.DeepKernel.known_two_silu
+      file: ConservationLaws/DeepKernel/Known.lean
+
+    - comparator_config: ComparatorChallenges/KnownTwo.json
+      declaration: ConservationLaws.DeepKernel.known_two_mish
+      file: ConservationLaws/DeepKernel/Known.lean
+
+    - comparator_config: ComparatorChallenges/KnownTwo.json
+      declaration: ConservationLaws.DeepKernel.known_two_gelu_holds
+      file: ConservationLaws/DeepKernel/Known.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCaseM.json
+      declaration: ConservationLaws.layered.monomial_partA_unified
+      file: ConservationLaws/Unified/MainM.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCaseM.json
+      declaration: ConservationLaws.layered.monomial_several_outputs_unified
+      file: ConservationLaws/Unified/MainM.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCaseM.json
+      declaration: ConservationLaws.layered.monomial_partB_unified
+      file: ConservationLaws/Unified/MainB.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCaseM.json
+      declaration: ConservationLaws.layered.monomial_count_unified
+      file: ConservationLaws/Unified/MainB.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCountPaper.json
+      declaration: ConservationLaws.layered.lieRank_add_card_hidden_head_le_of_form
+      file: ConservationLaws/Unified/PartBUpper.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCountPaper.json
+      declaration: ConservationLaws.layered.monomial_partB_paper
+      file: ConservationLaws/Unified/PartBUpper.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCountPaper.json
+      declaration: ConservationLaws.layered.monomial_partB_zero_paper
+      file: ConservationLaws/Unified/PartBUpper.lean
+
+    - comparator_config: ComparatorChallenges/MonomialCountPaper.json
+      declaration: ConservationLaws.layered.monomial_count_paper
+      file: ConservationLaws/Unified/PartBUpper.lean
+
+    - comparator_config: ComparatorChallenges/CaseS.json
+      declaration: ConservationLaws.layered.exists_le_lieRank_add_of_poly
+      file: ConservationLaws/Unified/BridgeS.lean
+
+    - comparator_config: ComparatorChallenges/NoWidthOne.json
+      declaration: ConservationLaws.layered.noLaw_noWidthOne_main
+      file: ConservationLaws/Poly/NoWidthOneMain.lean
+
+    - comparator_config: ComparatorChallenges/NoBiasPoly.json
+      declaration: ConservationLaws.layered.exists_fullRank_withoutBiases_unified
+      file: ConservationLaws/Poly/NoBiasFinal.lean
+
+    - comparator_config: ComparatorChallenges/NoBiasPoly.json
+      declaration: ConservationLaws.layered.generic_withoutBiases_unified
+      file: ConservationLaws/Poly/NoBiasFinal.lean
+
+    - comparator_config: ComparatorChallenges/NoBiasPoly.json
+      declaration: ConservationLaws.layered.noLaw_withoutBiases_unified_main
+      file: ConservationLaws/Poly/NoBiasFinal.lean
+
+    - comparator_config: ComparatorChallenges/NonPolyBiased.json
+      declaration: ConservationLaws.NonPoly.noLaw_withBiases_nonPoly_notExp
+      file: ConservationLaws/NonPoly/BiasedR.lean
+
+    - comparator_config: ComparatorChallenges/NonPolyBiased.json
+      declaration: ConservationLaws.NonPoly.noLaw_withBiases_nonPoly_unified
+      file: ConservationLaws/NonPoly/BiasedR.lean
+
+    - comparator_config: ComparatorChallenges/NonPolyUnbiased.json
+      declaration: ConservationLaws.NonPoly.noLaw_withoutBiases_nonPoly_unified
+      file: ConservationLaws/NonPoly/PairsAssembly.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticUnified.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withBiases_unified
+      file: ConservationLaws/Unified/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticUnified.json
+      declaration: ConservationLaws.AnalyticStatement.noLaw_withoutBiases_unified
+      file: ConservationLaws/Unified/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticUnified.json
+      declaration: ConservationLaws.AnalyticStatement.withBiases_unified
+      file: ConservationLaws/Unified/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticUnified.json
+      declaration: ConservationLaws.AnalyticStatement.generic_withBiases_unified
+      file: ConservationLaws/Unified/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticUnified.json
+      declaration: ConservationLaws.AnalyticStatement.withoutBiases_unified
+      file: ConservationLaws/Unified/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/AnalyticUnified.json
+      declaration: ConservationLaws.AnalyticStatement.generic_withoutBiases_unified
+      file: ConservationLaws/Unified/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/Skip.json
+      declaration: ConservationLaws.skipLayered.skip
+      file: ConservationLaws/Skip/Main.lean
+
+    - comparator_config: ComparatorChallenges/KernelAnalytic.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_of_indep3
+      file: ConservationLaws/Kernel/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/KernelAnalytic.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_of_indep3
+      file: ConservationLaws/Kernel/Analytic.lean
+
+    - comparator_config: ComparatorChallenges/KernelExp.json
+      declaration: ConservationLaws.Graph.kernel_eq_biasedZetaSpan_generic_exp
+      file: ConservationLaws/Kernel/Exp.lean
+
+    - comparator_config: ComparatorChallenges/KernelExp.json
+      declaration: ConservationLaws.Graph.IsLaw.exists_eq_comp_Lambda_exp
+      file: ConservationLaws/Kernel/Exp.lean
+
+    - comparator_config: ComparatorChallenges/KernelPower.json
+      declaration: ConservationLaws.Graph.ae_kernel_eq_span_zeta_power_of_case
+      file: ConservationLaws/Kernel/PowerNull.lean
+
+    - comparator_config: ComparatorChallenges/PowerUNull.json
+      declaration: ConservationLaws.Graph.volume_compl_powerU
+      file: ConservationLaws/Kernel/PowerUNull.lean
+
+    - comparator_config: ComparatorChallenges/PowerUNull.json
+      declaration: ConservationLaws.Graph.ae_kernel_eq_span_zeta_power_of_ne_zero
+      file: ConservationLaws/Kernel/PowerUNull.lean
+
+    - comparator_config: ComparatorChallenges/KernelRational.json
+      declaration: ConservationLaws.layered.kernel_eq_bot_generic_rat
+      file: ConservationLaws/Kernel/Rational.lean
+
+    - comparator_config: ComparatorChallenges/KernelRational.json
+      declaration: ConservationLaws.layered.kernel_eq_bot_generic_rat_poles
+      file: ConservationLaws/Kernel/PolesMain.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_tanh
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_sigmoid
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_sin
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_softplus
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_swish
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_silu
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_mish
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.kernel_eq_bot_generic_gelu
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_tanh
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_sigmoid
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_sin
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_softplus
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_swish
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_silu
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_mish
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/KernelList.json
+      declaration: ConservationLaws.Graph.IsLaw.eq_gelu
+      file: ConservationLaws/Kernel/List.lean
+
+    - comparator_config: ComparatorChallenges/Reweighting.json
+      declaration: ConservationLaws.Selection.weights_iff
+      file: ConservationLaws/Selection/Weights.lean
+      literature_dependencies:
+        - statement: >-
+            Existence and regularity of the limit map of the gradient flow near the set of
+            interpolating parameters; a hypothesis of the Lean statement (IsLimitMap).
+          source: "Quoted in the manuscript (Li, Wang, Arora 2022, Lemma B.1)."
+
+    - comparator_config: ComparatorChallenges/Gap.json
+      declaration: ConservationLaws.Selection.attainable
+      file: ConservationLaws/Selection/Gap.lean
+      literature_dependencies:
+        - statement: >-
+            Existence and regularity of the limit map; a hypothesis of the Lean statement
+            (IsLimitMap).
+          source: "Quoted in the manuscript (Li, Wang, Arora 2022, Lemma B.1)."
+
+    - comparator_config: ComparatorChallenges/Gap.json
+      declaration: ConservationLaws.Selection.exists_chart
+      file: ConservationLaws/Selection/Gap.lean
+
+    - comparator_config: ComparatorChallenges/Bracket.json
+      declaration: ConservationLaws.Selection.bracket
+      file: ConservationLaws/Selection/Bracket.lean
+      literature_dependencies:
+        - statement: >-
+            Existence of limit maps of class C^2; a hypothesis of the Lean statement
+            (IsLimitMap).
+          source: "Quoted in the manuscript (Li, Wang, Arora 2022, Lemma B.1)."
+
+    - comparator_config: ComparatorChallenges/OneLayer.json
+      declaration: ConservationLaws.OneLayer.onelayer_dm
+      file: ConservationLaws/OneLayer/Main.lean
+
+    - comparator_config: ComparatorChallenges/OneLayer.json
+      declaration: ConservationLaws.OneLayer.onelayer_noLaw
+      file: ConservationLaws/OneLayer/Main.lean
+
+    - comparator_config: ComparatorChallenges/Wide.json
+      declaration: ConservationLaws.Wide.lieRank_eq_finrank
+      file: ConservationLaws/Wide/Network.lean
+
+    - comparator_config: ComparatorChallenges/Wide.json
+      declaration: ConservationLaws.Wide.exists_lieRank_eq_finrank
+      file: ConservationLaws/Wide/Network.lean
+
+    - comparator_config: ComparatorChallenges/OnePower.json
+      declaration: ConservationLaws.OnePowerProp.exists_le_lieRank
+      file: ConservationLaws/OnePower/Main.lean
+
+    - comparator_config: ComparatorChallenges/OnePower.json
+      declaration: ConservationLaws.OnePowerProp.monomial_partA
+      file: ConservationLaws/OnePower/Main.lean
+
+    - comparator_config: ComparatorChallenges/OnePower.json
+      declaration: ConservationLaws.OnePowerProp.exists_mul_le_lieRank
+      file: ConservationLaws/OnePower/Main.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.isLaw_Lambda
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.isLaw_Lambda_withBiases
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.isLaw_Lambda_withoutBiases
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.linearIndependent_zeta
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.linearIndependent_zeta_of_out
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.linearIndependent_gradient_Lambda
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/ConvChannelLaw.json
+      declaration: ConservationLaws.Conv.Arch.card_hidden_le_finrank_kernel
+      file: ConservationLaws/Conv/ChannelLaw.lean
+
+    - comparator_config: ComparatorChallenges/Recurrent.json
+      declaration: ConservationLaws.Recurrent.isLaw_Lambda
+      file: ConservationLaws/Recurrent/Law.lean
+
+    - comparator_config: ComparatorChallenges/Recurrent.json
+      declaration: ConservationLaws.Recurrent.linearIndependent_gradient_Lambda
+      file: ConservationLaws/Recurrent/Law.lean
+
+    - comparator_config: ComparatorChallenges/Recurrent.json
+      declaration: ConservationLaws.Recurrent.noLaw_withBiases
+      file: ConservationLaws/Recurrent/NoLawLayered.lean
+
+    - comparator_config: ComparatorChallenges/Recurrent.json
+      declaration: ConservationLaws.Recurrent.noLaw_withoutBiases
+      file: ConservationLaws/Recurrent/NoLawLayered.lean
+
+    - comparator_config: ComparatorChallenges/Recurrent.json
+      declaration: ConservationLaws.Recurrent.complete_withBiases
+      file: ConservationLaws/Recurrent/CompleteLayered.lean
+
+    - comparator_config: ComparatorChallenges/Recurrent.json
+      declaration: ConservationLaws.Recurrent.complete_withoutBiases_pow
+      file: ConservationLaws/Recurrent/CompleteLayered.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_indep3
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_rat
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.IsLaw.eq_of_indep3_or_rat
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_span_generic_exp
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_exp
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.IsLaw.exists_eq_comp_Lambda_exp
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_shared_indep3
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_shared_rat
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_span_generic_shared_exp
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/ConvKernel.json
+      declaration: ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_shared_exp
+      file: ConservationLaws/Conv/Box.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.inner_zeta_gradient_comp
+      file: ConservationLaws/Drift/Shared.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.inner_zeta_field_eq
+      file: ConservationLaws/Drift/Shared.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.hasDerivAt_Lambda_flow
+      file: ConservationLaws/Drift/Flow.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.abs_Lambda_flow_sub_le
+      file: ConservationLaws/Drift/Flow.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_softplusβ
+      file: ConservationLaws/Drift/Softplus.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_softplusβ_eq_neg_binEntropy
+      file: ConservationLaws/Drift/Softplus.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_softplusβ_mem
+      file: ConservationLaws/Drift/Softplus.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.abs_defect_softplusβ_le
+      file: ConservationLaws/Drift/Softplus.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_softplusβ_zero
+      file: ConservationLaws/Drift/Softplus.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_rescale
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_rescale_one
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_gelu
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_gelu_mem
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_gelu_sqrt_two
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_silu
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/Drift.json
+      declaration: ConservationLaws.Drift.defect_silu_mem
+      file: ConservationLaws/Drift/Defects.lean
+
+    - comparator_config: ComparatorChallenges/FiniteInputs.json
+      declaration: ConservationLaws.FiniteInputs.exists_finset_isOpen_dense_ae
+      file: ConservationLaws/Finite/Inputs.lean
+
+    - comparator_config: ComparatorChallenges/FiniteInputs.json
+      declaration: ConservationLaws.Family.exists_finset_isOpen_dense_ae
+      file: ConservationLaws/Finite/Inputs.lean
+
+    - comparator_config: ComparatorChallenges/FiniteInputs.json
+      declaration: ConservationLaws.Graph.exists_finset_isOpen_dense_ae
+      file: ConservationLaws/Finite/Inputs.lean
+
+    - comparator_config: ComparatorChallenges/Glue.json
+      declaration: ConservationLaws.Blocks.isLaw_comp
+      file: ConservationLaws/Blocks/Compose.lean
+
+    - comparator_config: ComparatorChallenges/Glue.json
+      declaration: ConservationLaws.Blocks.isLaw_balance
+      file: ConservationLaws/Blocks/Linear.lean
+
+    - comparator_config: ComparatorChallenges/Glue.json
+      declaration: ConservationLaws.Blocks.kernel_compFamily_generic
+      file: ConservationLaws/Blocks/Generic.lean
+
+    - comparator_config: ComparatorChallenges/Glue.json
+      declaration: ConservationLaws.Blocks.kernel_compFamily_layered_generic
+      file: ConservationLaws/Blocks/Generic.lean
+
+    - comparator_config: ComparatorChallenges/Glue.json
+      declaration: ConservationLaws.Blocks.IsLaw.of_compFamily
+      file: ConservationLaws/Blocks/Generic.lean
+
+    - comparator_config: ComparatorChallenges/MainClassification.json
+      declaration: ConservationLaws.MainText.FC.propertyH_iff
+      file: ConservationLaws/MainText/Activations.lean
+
+    - comparator_config: ComparatorChallenges/MainClassification.json
+      declaration: ConservationLaws.MainText.FC.propertyH₀_iff
+      file: ConservationLaws/MainText/Activations.lean
+
+    - comparator_config: ComparatorChallenges/MainClassification.json
+      declaration: ConservationLaws.MainText.FC.neuronLaws_withBiases
+      file: ConservationLaws/MainText/NeuronLaws.lean
+
+    - comparator_config: ComparatorChallenges/MainClassification.json
+      declaration: ConservationLaws.MainText.FC.neuronLaws_withoutBiases
+      file: ConservationLaws/MainText/NeuronLaws.lean
+
+    - comparator_config: ComparatorChallenges/MainClassification.json
+      declaration: ConservationLaws.MainText.FC.classification
+      file: ConservationLaws/MainText/Classification.lean
+
+    - comparator_config: ComparatorChallenges/MainNoBias.json
+      declaration: ConservationLaws.MainText.FC.networks_without_biases
+      file: ConservationLaws/MainText/NoBias.lean
+
+    - comparator_config: ComparatorChallenges/MainNoBias.json
+      declaration: ConservationLaws.MainText.FC.exists_nonconstant_law_iff
+      file: ConservationLaws/MainText/NoBiasExists.lean
+
+    - comparator_config: ComparatorChallenges/MainNoBias.json
+      declaration: ConservationLaws.MainText.FC.monomial_complete
+      file: ConservationLaws/MainText/NoBiasComplete.lean
+
+    - comparator_config: ComparatorChallenges/MainNoBias.json
+      declaration: ConservationLaws.MainText.FC.monomial_count
+      file: ConservationLaws/MainText/NoBiasCount.lean
+
+    - comparator_config: ComparatorChallenges/MainRecurrent.json
+      declaration: ConservationLaws.MainText.Rnn.recurrent_withBiases
+      file: ConservationLaws/MainText/Recurrent.lean
+
+    - comparator_config: ComparatorChallenges/MainRecurrent.json
+      declaration: ConservationLaws.MainText.Rnn.recurrent_withoutBiases
+      file: ConservationLaws/MainText/Recurrent.lean
+
+    - comparator_config: ComparatorChallenges/MainConv.json
+      declaration: ConservationLaws.MainText.Cnn.conv_allPositions
+      file: ConservationLaws/MainText/Conv.lean
+
+    - comparator_config: ComparatorChallenges/MainConv.json
+      declaration: ConservationLaws.MainText.Cnn.conv_avgPool
+      file: ConservationLaws/MainText/Conv.lean
+
+    - comparator_config: ComparatorChallenges/MainConv.json
+      declaration: ConservationLaws.MainText.Cnn.conv_pool
+      file: ConservationLaws/MainText/Conv.lean
+
+    - comparator_config: ComparatorChallenges/MainGlueBlocks.json
+      declaration: ConservationLaws.MainText.Glue.isLaw_chain
+      file: ConservationLaws/MainText/GlueBlocks.lean
+
+    - comparator_config: ComparatorChallenges/MainGlueBlocks.json
+      declaration: ConservationLaws.MainText.Glue.isLaw_balance
+      file: ConservationLaws/MainText/GlueBlocks.lean
+
+    - comparator_config: ComparatorChallenges/MainGlueBlocks.json
+      declaration: ConservationLaws.MainText.Glue.isLaw_balance_mul
+      file: ConservationLaws/MainText/GlueBlocks.lean
+
+    - comparator_config: ComparatorChallenges/MainGlueTail.json
+      declaration: ConservationLaws.MainText.Glue.glue_tail
+      file: ConservationLaws/MainText/GlueTail.lean
+
+    - comparator_config: ComparatorChallenges/MainDrift.json
+      declaration: ConservationLaws.MainText.DriftLaw.drift
+      file: ConservationLaws/MainText/Drift.lean
+
+    - comparator_config: ComparatorChallenges/MainDrift.json
+      declaration: ConservationLaws.MainText.DriftLaw.drift_softplus
+      file: ConservationLaws/MainText/Drift.lean
+
+    - comparator_config: ComparatorChallenges/AppKernel.json
+      declaration: ConservationLaws.Appendix.KernelFC.tangent_kernel
+      file: ConservationLaws/Appendix/KernelFC.lean
+
+    - comparator_config: ComparatorChallenges/AppKernel.json
+      declaration: ConservationLaws.Appendix.KernelLaws.exp_laws
+      file: ConservationLaws/Appendix/KernelLaws.lean
+
+    - comparator_config: ComparatorChallenges/AppKernel.json
+      declaration: ConservationLaws.Appendix.KernelLaws.power_laws
+      file: ConservationLaws/Appendix/KernelLaws.lean
+
+    - comparator_config: ComparatorChallenges/AppKernel.json
+      declaration: ConservationLaws.Appendix.KernelLaws.rat_laws
+      file: ConservationLaws/Appendix/KernelLaws.lean
+
+    - comparator_config: ComparatorChallenges/AppWideOnePower.json
+      declaration: ConservationLaws.Appendix.WideNet.wide_noLaw
+      file: ConservationLaws/Appendix/Wide.lean
+
+    - comparator_config: ComparatorChallenges/AppWideOnePower.json
+      declaration: ConservationLaws.Appendix.OnePowerNet.onePower_complete
+      file: ConservationLaws/Appendix/OnePower.lean
+
+    - comparator_config: ComparatorChallenges/AppWideOnePower.json
+      declaration: ConservationLaws.Appendix.Radical.radical_noLaw
+      file: ConservationLaws/Appendix/Radical.lean
+
+    - comparator_config: ComparatorChallenges/AppCount.json
+      declaration: ConservationLaws.Appendix.KernelCount.complete_and_count
+      file: ConservationLaws/Appendix/KernelCount.lean
+
+    - comparator_config: ComparatorChallenges/AppCount.json
+      declaration: ConservationLaws.Appendix.FiniteInputs.finite_inputs
+      file: ConservationLaws/Appendix/FiniteInputs.lean
+
+    - comparator_config: ComparatorChallenges/AppCount.json
+      declaration: ConservationLaws.Appendix.SkipGeneric.skip_generic
+      file: ConservationLaws/Appendix/SkipGeneric.lean
+
+    - comparator_config: ComparatorChallenges/AppDilation.json
+      declaration: ConservationLaws.Appendix.DilGeneral.dilation
+      file: ConservationLaws/Appendix/DilGeneral.lean
+
+    - comparator_config: ComparatorChallenges/AppDilation.json
+      declaration: ConservationLaws.Appendix.DilSep.separation
+      file: ConservationLaws/Appendix/DilSep.lean
+
+    - comparator_config: ComparatorChallenges/AppFlow.json
+      declaration: ConservationLaws.Appendix.FlowLaw.constAlongFlows_iff
+      file: ConservationLaws/Appendix/FlowLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppFlow.json
+      declaration: ConservationLaws.Appendix.FlowLaw.isLaw_iff_constAlongFlows
+      file: ConservationLaws/Appendix/FlowLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppFlow.json
+      declaration: ConservationLaws.Appendix.FlowLaw.eventually_eq_of_constAlongFlows
+      file: ConservationLaws/Appendix/FlowLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppFlow.json
+      declaration: ConservationLaws.Graph.isLaw_iff_constAlongFlows
+      file: ConservationLaws/Appendix/FlowLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppFlow.json
+      declaration: ConservationLaws.Graph.eventually_eq_of_constAlongFlows
+      file: ConservationLaws/Appendix/FlowLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppWhyH.json
+      declaration: ConservationLaws.Appendix.WhyH.whyH
+      file: ConservationLaws/Appendix/WhyH.lean
+
+    - comparator_config: ComparatorChallenges/AppRemAffine.json
+      declaration: ConservationLaws.Appendix.RemAffine.propertyH_aff
+      file: ConservationLaws/Appendix/RemAffine.lean
+
+    - comparator_config: ComparatorChallenges/AppRemAffine.json
+      declaration: ConservationLaws.Appendix.RemAffine.isLaw_lawPaper
+      file: ConservationLaws/Appendix/RemAffine.lean
+
+    - comparator_config: ComparatorChallenges/AppModule.json
+      declaration: ConservationLaws.Appendix.ModBalances.module_laws_with_balances
+      file: ConservationLaws/Appendix/ModBalances.lean
+
+    - comparator_config: ComparatorChallenges/AppModule.json
+      declaration: ConservationLaws.Appendix.DagGeneric.module_laws_generic
+      file: ConservationLaws/Appendix/DagGenericCount.lean
+
+    - comparator_config: ComparatorChallenges/AppModule.json
+      declaration: ConservationLaws.Appendix.DagPath.val_eq_zero_iff
+      file: ConservationLaws/Appendix/DagPath.lean
+
+    - comparator_config: ComparatorChallenges/AppExampleOne.json
+      declaration: ConservationLaws.Appendix.DagExOneGeneral.lieRank_eq
+      file: ConservationLaws/Appendix/DagExOneGeneral.lean
+
+    - comparator_config: ComparatorChallenges/AppExampleTwo.json
+      declaration: ConservationLaws.Appendix.DagExTwoGeneral.lieRank_eq
+      file: ConservationLaws/Appendix/DagExTwoGeneral.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.WideIntro.intro_example
+      file: ConservationLaws/Appendix/WideIntro.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.SoftplusSharp.IsLaw.eq_softplusβ
+      file: ConservationLaws/Appendix/SoftplusSharp.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.LinearBalance.isLaw_balLaw
+      file: ConservationLaws/Appendix/LinearBalance.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.CountWide.wide_count
+      file: ConservationLaws/Appendix/CountWide.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.MonomialCount.count_one_m_one
+      file: ConservationLaws/Appendix/MonomialCountInstances.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.MonomialCount.count_two_one_m_one
+      file: ConservationLaws/Appendix/MonomialCountInstances.lean
+
+    - comparator_config: ComparatorChallenges/AppProse.json
+      declaration: ConservationLaws.Appendix.MonomialCount.count_two_m_one_one
+      file: ConservationLaws/Appendix/MonomialCountInstances.lean
+
+    - comparator_config: ComparatorChallenges/AppShared.json
+      declaration: ConservationLaws.Appendix.SharedUnit.UnitNet.inner_zeta_gradient_comp
+      file: ConservationLaws/Appendix/SharedUnit.lean
+
+    - comparator_config: ComparatorChallenges/AppShared.json
+      declaration: ConservationLaws.Appendix.SharedUnit.isLaw_of_propertyH
+      file: ConservationLaws/Appendix/SharedUnitLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppShared.json
+      declaration: ConservationLaws.Appendix.SharedUnit.hasDerivAt_Lambda_flow
+      file: ConservationLaws/Appendix/SharedUnitLaw.lean
+
+    - comparator_config: ComparatorChallenges/AppModuleFamily.json
+      declaration: ConservationLaws.Appendix.ModFamily.module_family_laws
+      file: ConservationLaws/Appendix/ModFamilyLaws.lean
+
+    - comparator_config: ComparatorChallenges/AppFlowAC.json
+      declaration: ConservationLaws.Appendix.FlowAC.isLaw_iff_constAlongACFlows
+      file: ConservationLaws/Appendix/FlowAC.lean
+
+    - comparator_config: ComparatorChallenges/AppFlowAC.json
+      declaration: ConservationLaws.Appendix.FlowAC.isLaw_iff_constAlongACFlows_graph
+      file: ConservationLaws/Appendix/FlowAC.lean
+
+    - comparator_config: ComparatorChallenges/AppFlowAC.json
+      declaration: ConservationLaws.Appendix.FlowAC.Lambda_const_of_posHomogeneous
+      file: ConservationLaws/Appendix/FlowAC.lean
+
+fidelity:
+  divergences: >-
+    The main ones: counts are statements about the Lie rank K, and the passage to the number of
+    laws uses the counting theorem (theorem of Frobenius), which is formalized; laws are C^1,
+    with C^2 versions kept next to them; "generic" means off the zero set of a nonzero
+    real-analytic function, and for the tangent kernel on graphs also "almost every"; layered
+    networks are a special case of networks on a finite DAG; the theorems on analytic
+    activations assume at least one hidden layer and are stated for layered networks. Several
+    results are also proved by an argument different from the manuscript's, next to the proof by
+    the manuscript's argument: the theorem on analytic activations (the declarations with
+    `_main`) and the kernel of rational activations (dilations in place of poles). Two-layer results with kinks test the fields off the
+    kink hyperplanes; versions with all inputs admissible for differentiable
+    activations are separate. Convolutional networks are a separate model, in which the levels
+    are joined by fixed linear maps acting on each channel. The theorems in the manuscript's
+    form for the appendices (Appendix/) carry a few extra hypotheses (for example positive
+    widths, at least one hidden layer, a slope different from one for leaky ReLU) and are
+    stronger in some places. The README lists each difference by label.
+automation:
+  methods:
+    - method: agent
+      framework: "Claude Code"
+  notes: >-
+    The agent worked from the LaTeX source of the manuscript, statement by statement, under
+    rules set by the author (no sorry, no axioms, quoted results as explicit hypotheses, every
+    difference from the manuscript recorded).
+
+review:
+  status: unchecked
+  notes: >-
+    The manuscript has been checked by its first author. The Lean statements will be compared
+    with the manuscript by a human; the statements to review are in ComparatorChallenges/.
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4, Mathlib and Batteries, and of Lake and its comparator.

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.MonomialCountPaper",
+  "solution_module": "ConservationLaws.Unified.PartBUpper",
+  "theorem_names": [
+    "ConservationLaws.layered.lieRank_add_card_hidden_head_le_of_form",
+    "ConservationLaws.layered.monomial_partB_paper",
+    "ConservationLaws.layered.monomial_partB_zero_paper",
+    "ConservationLaws.layered.monomial_count_paper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

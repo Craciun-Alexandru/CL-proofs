@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.KnownTwo",
+  "solution_module": "ConservationLaws.DeepKernel.Known",
+  "theorem_names": [
+    "ConservationLaws.DeepKernel.known_two_softplus",
+    "ConservationLaws.DeepKernel.known_two_swish",
+    "ConservationLaws.DeepKernel.known_two_silu",
+    "ConservationLaws.DeepKernel.known_two_mish",
+    "ConservationLaws.DeepKernel.known_two_gelu_holds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.Recurrent",
+  "solution_module": "ConservationLaws.Recurrent.CompleteLayered",
+  "theorem_names": [
+    "ConservationLaws.Recurrent.isLaw_Lambda",
+    "ConservationLaws.Recurrent.linearIndependent_gradient_Lambda",
+    "ConservationLaws.Recurrent.noLaw_withBiases",
+    "ConservationLaws.Recurrent.noLaw_withoutBiases",
+    "ConservationLaws.Recurrent.complete_withBiases",
+    "ConservationLaws.Recurrent.complete_withoutBiases_pow"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

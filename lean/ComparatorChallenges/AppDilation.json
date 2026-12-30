@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.AppDilation",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Appendix.DilGeneral.dilation",
+    "ConservationLaws.Appendix.DilSep.separation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

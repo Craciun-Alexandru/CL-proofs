@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.KernelAnalytic",
+  "solution_module": "ConservationLaws.Kernel.Analytic",
+  "theorem_names": [
+    "ConservationLaws.Graph.kernel_eq_bot_generic_of_indep3",
+    "ConservationLaws.Graph.IsLaw.eq_of_indep3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

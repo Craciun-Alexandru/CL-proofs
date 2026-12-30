@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Bracket",
+  "solution_module": "ConservationLaws.Selection.Bracket",
+  "theorem_names": [
+    "ConservationLaws.Selection.bracket"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
