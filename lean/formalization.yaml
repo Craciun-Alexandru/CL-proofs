@@ -42,7 +42,7 @@ project:
 
 sources:
   - title: "Beyond Homogeneity: A Classification of Conservation Laws in Neural Networks"
-    authors: ["Alexandru Crăciun", "Debarghya Ghoshdastidar"]
+    authors: ["Alexandru Crăciun", "Debarghya Ghoshdastidar", "Harish Guruprasad Ramaswamy"]
     id: "manuscript:beyond-homogeneity"
     type: article
     relationship: formalizes
