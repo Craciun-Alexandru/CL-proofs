@@ -1,7 +1,7 @@
 # CL-proofs
 
 Lean 4 formalization of the results of the paper *Beyond Homogeneity: A Classification of
-Conservation Laws in Neural Networks* (Alexandru Crăciun, Debarghya Ghoshdastidar).
+Conservation Laws in Neural Networks* (Alexandru Crăciun, Debarghya Ghoshdastidar, Harish Guruprasad Ramaswamy).
 
 | Lean library | Statements to check |
 |---|---|
