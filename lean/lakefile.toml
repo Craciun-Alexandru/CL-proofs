@@ -1,0 +1,22 @@
+name = "ConservationLaws"
+version = "0.1.0"
+defaultTargets = ["ConservationLaws"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "ConservationLaws"
+
+# Comparator challenges: statements with `sorry`, never imported by the library, not a
+# default target. See ComparatorChallenges/README.md.
+[[lean_lib]]
+name = "ComparatorChallenges"
+globs = ["ComparatorChallenges.+"]

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Reweighting",
+  "solution_module": "ConservationLaws.Selection.Weights",
+  "theorem_names": [
+    "ConservationLaws.Selection.weights_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,26 @@
+{
+  "challenge_module": "ComparatorChallenges.ConvKernel",
+  "solution_module": "ConservationLaws.Conv.Box",
+  "theorem_names": [
+    "ConservationLaws.Conv.ConvBox.zero_mem'",
+    "ConservationLaws.Conv.ConvBox.finite_P",
+    "ConservationLaws.Conv.ConvBox.zero_mem_P",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_indep3",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_rat",
+    "ConservationLaws.Conv.ConvBox.IsLaw.eq_of_indep3_or_rat",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_span_generic_exp",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_exp",
+    "ConservationLaws.Conv.ConvBox.IsLaw.exists_eq_comp_Lambda_exp",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_shared_indep3",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_shared_rat",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_span_generic_shared_exp",
+    "ConservationLaws.Conv.ConvBox.kernel_eq_bot_generic_shared_exp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

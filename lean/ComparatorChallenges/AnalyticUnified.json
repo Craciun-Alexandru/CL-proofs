@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.AnalyticUnified",
+  "solution_module": "ConservationLaws.Unified.Analytic",
+  "theorem_names": [
+    "ConservationLaws.AnalyticStatement.noLaw_withBiases_unified",
+    "ConservationLaws.AnalyticStatement.noLaw_withoutBiases_unified",
+    "ConservationLaws.AnalyticStatement.withBiases_unified",
+    "ConservationLaws.AnalyticStatement.generic_withBiases_unified",
+    "ConservationLaws.AnalyticStatement.withoutBiases_unified",
+    "ConservationLaws.AnalyticStatement.generic_withoutBiases_unified"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

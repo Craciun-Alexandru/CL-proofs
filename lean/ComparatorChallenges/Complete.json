@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.Complete",
+  "solution_module": "ConservationLaws.CompleteMain",
+  "theorem_names": [
+    "ConservationLaws.complete_main",
+    "ConservationLaws.complete_laws_main",
+    "ConservationLaws.expThm_b_noLaw"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

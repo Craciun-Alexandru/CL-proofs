@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.OnePower",
+  "solution_module": "ConservationLaws.OnePower.Main",
+  "theorem_names": [
+    "ConservationLaws.OnePowerProp.exists_le_lieRank",
+    "ConservationLaws.OnePowerProp.monomial_partA",
+    "ConservationLaws.OnePowerProp.exists_mul_le_lieRank"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

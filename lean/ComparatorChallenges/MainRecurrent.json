@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.MainRecurrent",
+  "solution_module": "ConservationLaws.MainText.Recurrent",
+  "theorem_names": [
+    "ConservationLaws.MainText.Rnn.recurrent_withBiases",
+    "ConservationLaws.MainText.Rnn.recurrent_withoutBiases"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

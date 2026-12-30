@@ -1,0 +1,29 @@
+{
+  "challenge_module": "ComparatorChallenges.Drift",
+  "solution_module": "ConservationLaws",
+  "theorem_names": [
+    "ConservationLaws.Drift.inner_zeta_gradient_comp",
+    "ConservationLaws.Drift.inner_zeta_field_eq",
+    "ConservationLaws.Drift.hasDerivAt_Lambda_flow",
+    "ConservationLaws.Drift.abs_Lambda_flow_sub_le",
+    "ConservationLaws.Drift.defect_softplusβ",
+    "ConservationLaws.Drift.defect_softplusβ_eq_neg_binEntropy",
+    "ConservationLaws.Drift.defect_softplusβ_mem",
+    "ConservationLaws.Drift.abs_defect_softplusβ_le",
+    "ConservationLaws.Drift.defect_softplusβ_zero",
+    "ConservationLaws.Drift.defect_rescale",
+    "ConservationLaws.Drift.defect_rescale_one",
+    "ConservationLaws.Drift.defect_gelu",
+    "ConservationLaws.Drift.defect_gelu_mem",
+    "ConservationLaws.Drift.defect_gelu_sqrt_two",
+    "ConservationLaws.Drift.defect_silu",
+    "ConservationLaws.Drift.defect_silu_mem"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

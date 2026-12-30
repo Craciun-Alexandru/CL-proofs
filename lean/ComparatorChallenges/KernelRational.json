@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.KernelRational",
+  "solution_module": "ConservationLaws.Kernel.PolesMain",
+  "theorem_names": [
+    "ConservationLaws.layered.kernel_eq_bot_generic_rat",
+    "ConservationLaws.layered.kernel_eq_bot_generic_rat_poles"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "ComparatorChallenges.AnalyticDepthTwo",
+  "solution_module": "ConservationLaws.AnalyticDepthTwo",
+  "theorem_names": [
+    "ConservationLaws.AnalyticStatement.withBiases_two",
+    "ConservationLaws.AnalyticStatement.withoutBiases_two",
+    "ConservationLaws.AnalyticStatement.generic_withBiases_two",
+    "ConservationLaws.AnalyticStatement.generic_withoutBiases_two",
+    "ConservationLaws.AnalyticStatement.noLaw_withBiases_two",
+    "ConservationLaws.AnalyticStatement.noLaw_withoutBiases_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

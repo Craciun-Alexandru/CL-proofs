@@ -1,0 +1,29 @@
+{
+  "challenge_module": "ComparatorChallenges.KernelList",
+  "solution_module": "ConservationLaws.Kernel.List",
+  "theorem_names": [
+    "ConservationLaws.Graph.kernel_eq_bot_generic_tanh",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_sigmoid",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_sin",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_softplus",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_swish",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_silu",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_mish",
+    "ConservationLaws.Graph.kernel_eq_bot_generic_gelu",
+    "ConservationLaws.Graph.IsLaw.eq_tanh",
+    "ConservationLaws.Graph.IsLaw.eq_sigmoid",
+    "ConservationLaws.Graph.IsLaw.eq_sin",
+    "ConservationLaws.Graph.IsLaw.eq_softplus",
+    "ConservationLaws.Graph.IsLaw.eq_swish",
+    "ConservationLaws.Graph.IsLaw.eq_silu",
+    "ConservationLaws.Graph.IsLaw.eq_mish",
+    "ConservationLaws.Graph.IsLaw.eq_gelu"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

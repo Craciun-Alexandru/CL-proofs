@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.MonomialCount",
+  "solution_module": "ConservationLaws.BottleneckCount",
+  "theorem_names": [
+    "ConservationLaws.layered.monomial_count_of_le",
+    "ConservationLaws.layered.monomial_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

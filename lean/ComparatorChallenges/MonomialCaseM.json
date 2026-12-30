@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.MonomialCaseM",
+  "solution_module": "ConservationLaws.Unified.MainB",
+  "theorem_names": [
+    "ConservationLaws.layered.monomial_partA_unified",
+    "ConservationLaws.layered.monomial_several_outputs_unified",
+    "ConservationLaws.layered.monomial_partB_unified",
+    "ConservationLaws.layered.monomial_count_unified"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

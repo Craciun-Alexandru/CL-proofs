@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.ClassificationH",
+  "solution_module": "ConservationLaws.ClassH",
+  "theorem_names": [
+    "ConservationLaws.propertyH_iff_powerAbout_or_exp",
+    "ConservationLaws.analytic_propertyH_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

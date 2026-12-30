@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.AppExampleOne",
+  "solution_module": "ConservationLaws.Appendix.DagExOneGeneral",
+  "theorem_names": [
+    "ConservationLaws.Appendix.DagExOneGeneral.lieRank_eq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

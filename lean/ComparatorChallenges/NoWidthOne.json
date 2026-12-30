@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.NoWidthOne",
+  "solution_module": "ConservationLaws.Poly.NoWidthOneMain",
+  "theorem_names": [
+    "ConservationLaws.layered.noLaw_noWidthOne_main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

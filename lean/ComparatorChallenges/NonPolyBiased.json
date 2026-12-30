@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.NonPolyBiased",
+  "solution_module": "ConservationLaws.NonPoly.BiasedR",
+  "theorem_names": [
+    "ConservationLaws.NonPoly.noLaw_withBiases_nonPoly_unified",
+    "ConservationLaws.NonPoly.noLaw_withBiases_nonPoly_notExp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

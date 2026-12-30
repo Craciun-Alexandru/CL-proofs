@@ -1,0 +1,20 @@
+{
+  "challenge_module": "ComparatorChallenges.ConvChannelLaw",
+  "solution_module": "ConservationLaws.Conv.ChannelLaw",
+  "theorem_names": [
+    "ConservationLaws.Conv.Arch.isLaw_Lambda",
+    "ConservationLaws.Conv.Arch.isLaw_Lambda_withBiases",
+    "ConservationLaws.Conv.Arch.isLaw_Lambda_withoutBiases",
+    "ConservationLaws.Conv.Arch.linearIndependent_zeta",
+    "ConservationLaws.Conv.Arch.linearIndependent_zeta_of_out",
+    "ConservationLaws.Conv.Arch.linearIndependent_gradient_Lambda",
+    "ConservationLaws.Conv.Arch.card_hidden_le_finrank_kernel"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

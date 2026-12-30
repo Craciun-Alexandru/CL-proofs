@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.CompletenessFromKernel",
+  "solution_module": "ConservationLaws.Completeness",
+  "theorem_names": [
+    "ConservationLaws.Family.IsLaw.exists_eq_comp_of_kernel_eq_span"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

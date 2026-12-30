@@ -1,0 +1,24 @@
+{
+  "challenge_module": "ComparatorChallenges.Glue",
+  "solution_module": "ConservationLaws.Blocks",
+  "theorem_names": [
+    "ConservationLaws.Graph.weight_add",
+    "ConservationLaws.Graph.weight_smul",
+    "ConservationLaws.Graph.bias_add",
+    "ConservationLaws.Graph.bias_smul",
+    "ConservationLaws.Graph.weight_zero",
+    "ConservationLaws.Graph.bias_zero",
+    "ConservationLaws.Blocks.isLaw_comp",
+    "ConservationLaws.Blocks.isLaw_balance",
+    "ConservationLaws.Blocks.kernel_compFamily_generic",
+    "ConservationLaws.Blocks.kernel_compFamily_layered_generic",
+    "ConservationLaws.Blocks.IsLaw.of_compFamily"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

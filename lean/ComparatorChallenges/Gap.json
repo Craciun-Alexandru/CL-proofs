@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.Gap",
+  "solution_module": "ConservationLaws.Selection.Gap",
+  "theorem_names": [
+    "ConservationLaws.Selection.attainable",
+    "ConservationLaws.Selection.exists_chart"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

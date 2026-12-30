@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.AppWhyH",
+  "solution_module": "ConservationLaws.Appendix.WhyH",
+  "theorem_names": [
+    "ConservationLaws.Appendix.WhyH.whyH"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

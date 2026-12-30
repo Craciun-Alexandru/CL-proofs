@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.MainGlueBlocks",
+  "solution_module": "ConservationLaws.MainText.GlueBlocks",
+  "theorem_names": [
+    "ConservationLaws.MainText.Glue.isLaw_chain",
+    "ConservationLaws.MainText.Glue.isLaw_balance",
+    "ConservationLaws.MainText.Glue.isLaw_balance_mul"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

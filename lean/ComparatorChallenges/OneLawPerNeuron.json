@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.OneLawPerNeuron",
+  "solution_module": "ConservationLaws.NeuronLawDAG",
+  "theorem_names": [
+    "ConservationLaws.Graph.isLaw_Lambda",
+    "ConservationLaws.Graph.linearIndependent_gradient_Lambda"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

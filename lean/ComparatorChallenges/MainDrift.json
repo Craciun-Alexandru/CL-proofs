@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.MainDrift",
+  "solution_module": "ConservationLaws.MainText.Drift",
+  "theorem_names": [
+    "ConservationLaws.MainText.DriftLaw.drift",
+    "ConservationLaws.MainText.DriftLaw.drift_softplus"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

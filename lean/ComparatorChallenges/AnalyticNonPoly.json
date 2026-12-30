@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.AnalyticNonPoly",
+  "solution_module": "ConservationLaws.AnalyticNonPoly",
+  "theorem_names": [
+    "ConservationLaws.AnalyticStatement.withBiases_nonPoly",
+    "ConservationLaws.AnalyticStatement.withoutBiases_nonPoly",
+    "ConservationLaws.AnalyticStatement.noLaw_withBiases_nonPoly",
+    "ConservationLaws.AnalyticStatement.noLaw_withoutBiases_nonPoly"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.Wide",
+  "solution_module": "ConservationLaws.Wide.Network",
+  "theorem_names": [
+    "ConservationLaws.Wide.lieRank_eq_finrank",
+    "ConservationLaws.Wide.exists_lieRank_eq_finrank"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ComparatorChallenges.MainClassification",
+  "solution_module": "ConservationLaws.MainText.NoBiasExists",
+  "theorem_names": [
+    "ConservationLaws.MainText.FC.propertyH_iff",
+    "ConservationLaws.MainText.FC.propertyH₀_iff",
+    "ConservationLaws.MainText.FC.neuronLaws_withBiases",
+    "ConservationLaws.MainText.FC.neuronLaws_withoutBiases",
+    "ConservationLaws.MainText.FC.classification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
