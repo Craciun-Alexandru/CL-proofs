@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026. All rights reserved.
+Copyright 2026 Alexandru Craciun.
+Released under the Apache License 2.0, see the file LICENSE.
 -/
 import ConservationLaws.Heavy.LiftTailPoly
 import ConservationLaws.Heavy.A2
