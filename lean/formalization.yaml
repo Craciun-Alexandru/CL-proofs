@@ -936,10 +936,12 @@ automation:
     difference from the manuscript recorded).
 
 review:
-  status: unchecked
+  status: self-assessed
+  reviewers: ["Alexandru Crăciun"]
   notes: >-
-    The manuscript has been checked by its first author. The Lean statements will be compared
-    with the manuscript by a human; the statements to review are in ComparatorChallenges/.
+    The manuscript has been checked by its first author, who has also compared the challenge
+    modules in ComparatorChallenges/ with the formalization and found it correct to the best of
+    the author's knowledge. Statements without a challenge module are not covered by this check.
 
 acknowledgements: >-
   Thanks to the authors of Lean 4, Mathlib and Batteries, and of Lake and its comparator.
